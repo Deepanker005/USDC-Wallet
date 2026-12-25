@@ -6,6 +6,7 @@ import '../services/chain_service.dart';
 import '../services/wallet_service.dart';
 import '../widgets/centered_page.dart';
 import 'receive_screen.dart';
+import 'send_screen.dart';
 import 'welcome_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -67,6 +68,18 @@ class _HomeScreenState extends State<HomeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('$what is coming in the next version.')),
     );
+  }
+
+  Future<void> _openSend() async {
+    final sent = await Navigator.of(context).push<bool>(MaterialPageRoute(
+      builder: (_) => SendScreen(
+        store: widget.store,
+        address: widget.address,
+        chain: _chain,
+        balances: _balances,
+      ),
+    ));
+    if (sent == true && mounted) _refresh();
   }
 
   Future<void> _removeWallet() async {
@@ -201,7 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   _Action(
                       icon: Icons.arrow_upward,
                       label: 'Send',
-                      onTap: () => _comingSoon('Sending')),
+                      onTap: _openSend),
                   _Action(
                       icon: Icons.account_balance,
                       label: 'Withdraw',

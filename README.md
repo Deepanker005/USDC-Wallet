@@ -12,8 +12,13 @@ their own keys; the app never holds anyone's money.
 - Phrase stored only on the device, in secure storage
 - Home screen: USDC balance, POL balance for fees, wallet address with copy
 - Receive screen: address as a QR code
+- Send USDC: enter an address and amount, see the network fee, then confirm.
+  The app signs only when you press Send on the confirm screen, then waits for
+  the network to confirm and links the transaction on the explorer
+- Address checks before sending: wrong length, a typo in a checksummed address,
+  your own address, the zero address and the USDC contract itself are all refused
 - Remove wallet from device (with a warning)
-- Add money, Send and Withdraw buttons are placeholders for the next version
+- Add money and Withdraw buttons are placeholders for later versions
 
 ## Run it
 
@@ -56,6 +61,8 @@ Network settings live in `lib/config/network.dart`.
 
 ## Known limits
 
+- Sending pays the network fee in POL, so the wallet needs a little test POL.
+
 - Web storage is weaker than a phone's secure chip. Treat the web version as a
   convenience, and keep larger amounts on the phone.
 - No PIN or fingerprint lock yet.
@@ -63,8 +70,8 @@ Network settings live in `lib/config/network.dart`.
 
 ## Next
 
-1. Send USDC (with fee estimate and a confirm screen)
-2. App lock with PIN or fingerprint
-3. Transaction history
+1. App lock with PIN or fingerprint (also before sending)
+2. Transaction history
+3. Scan a QR code to fill the To address
 4. Add money in INR through an on-ramp partner (for example Transak)
 5. Withdraw
